@@ -67,12 +67,12 @@ if (META_PIXEL_ID) {
   .ribbon a{text-decoration:underline}
 
   /* header */
-  header{position:sticky;top:0;z-index:20;background:var(--navy);box-shadow:0 2px 14px rgba(0,0,0,.25)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .lp-old-header{position:sticky;top:0;z-index:20;background:var(--navy);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .lp-old-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:"Outfit",system-ui,sans-serif;font-weight:700;font-size:18px;line-height:1.1}
   .brand img{height:52px;width:auto}
   .brand small{display:block;font-family:"DM Sans",system-ui,sans-serif;font-weight:500;font-size:12px;opacity:.7}
-  header .btn{padding:11px 22px;font-size:15px}
+  .lp-old-header .btn{padding:11px 22px;font-size:15px}
   .hdr-phone{color:#fff;text-decoration:none;font-weight:500;margin-right:18px;opacity:.85;font-size:15px}
 
   /* hero */
@@ -212,7 +212,7 @@ if (META_PIXEL_ID) {
     section{padding:64px 0}
     .hero{padding:50px 0 70px}
     .hdr-phone,.brand small{display:none}
-    header .btn{display:none}
+    .lp-old-header .btn{display:none}
     .others,.steps{grid-template-columns:1fr}
     .value,.feature .l,.feature .r{padding:30px 24px}
     .hero .ctas .btn{width:100%}
@@ -222,20 +222,109 @@ if (META_PIXEL_ID) {
     footer{padding-bottom:100px}
   }
 </style>
+<style>/* site header (shared with the rest of the site) */
+:root{--navy-3:#123a63;--lime-2:#d6ff4f;--display:"Outfit",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif}
+.utility .wrap,.site-header .wrap{max-width:1200px}
+.btn-sm{padding:10px 18px;font-size:14px}
+.site-header .btn{font-size:14px}
+/* ---------- utility bar ---------- */
+.utility{background:var(--green);color:#fff;font-size:13px}
+.utility .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:38px}
+.utility a{text-decoration:none;opacity:.9} .utility a:hover{opacity:1;text-decoration:underline}
+.utility .u-left,.utility .u-right{display:flex;gap:18px;align-items:center;white-space:nowrap}
+.utility .u-mid{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.utility .u-mid span{transition:opacity .4s}
+.utility .u-phone{font-weight:700;opacity:1}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:var(--navy);box-shadow:0 2px 18px rgba(0,0,0,.28)}
+.site-header .wrap{display:flex;align-items:center;gap:22px;height:82px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex-shrink:0}
+.brand img{height:58px;width:auto}
+.brand b{display:block;font-family:var(--display);font-size:18px;line-height:1.05}
+.brand small{display:block;font-size:12px;opacity:.7;font-weight:500;margin-top:2px}
+.nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav > li{list-style:none;position:relative}
+.nav > li > a,.nav > li > button{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:15px;
+  padding:10px 12px;border-radius:10px;background:none;border:0;cursor:pointer}
+.nav > li > a:hover,.nav > li > button:hover,.nav > li.open > button,.nav > li > a[aria-current]{background:rgba(255,255,255,.08);color:var(--lime)}
+.nav .chev{width:10px;height:10px;transition:transform .2s}
+.nav li.open .chev{transform:rotate(180deg)}
+.dropdown{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(2,15,30,.35);
+  padding:14px;min-width:340px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+.dropdown:before{content:"";position:absolute;top:-12px;left:0;right:0;height:12px}
+.nav li.open .dropdown,.nav li:hover .dropdown{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.dropdown.wide{min-width:620px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.dropdown a{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.dropdown a:hover{background:var(--cream)}
+.dropdown .di{flex-shrink:0;width:38px;height:38px;border-radius:10px;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-size:18px}
+.dropdown b{display:block;font-family:var(--display);font-size:15px;color:var(--navy)}
+.dropdown span.d{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.dropdown .ext{font-size:11px;font-weight:700;color:var(--green-2);text-transform:uppercase;letter-spacing:.06em;margin-left:4px}
+.dropdown .dd-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding:14px;border-radius:14px;background:var(--navy);color:#fff}
+.dropdown .dd-foot p{font-size:13px;opacity:.85;line-height:1.4}
+.dropdown .dd-foot a{padding:0;background:none;color:var(--lime);font-family:var(--display);font-weight:700;white-space:nowrap}
+.hdr-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.call-pill{display:flex;flex-direction:column;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:6px 14px;line-height:1.15}
+.call-pill small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.call-pill b{font-family:var(--display);font-size:15px}
+.call-pill:hover{border-color:var(--lime)}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;border-radius:10px;cursor:pointer}
+.burger svg{width:26px;height:26px}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:0;z-index:80;background:rgba(2,15,30,.6);opacity:0;visibility:hidden;transition:.2s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--navy);color:#fff;overflow-y:auto;padding:20px 22px 40px;transform:translateX(100%);transition:transform .25s}
+.drawer.open .drawer-panel{transform:none}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.drawer-top img{height:50px}
+.drawer-close{background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;width:44px;height:44px}
+.drawer details{border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer summary,.drawer .dlink{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;font-family:var(--display);font-weight:700;font-size:19px;cursor:pointer;list-style:none;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer details summary{border:0}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary:after{content:"+";color:var(--lime);font-size:24px}
+.drawer details[open] summary:after{content:"–"}
+.drawer details a{display:block;padding:9px 12px;text-decoration:none;color:rgba(255,255,255,.85);font-size:16px}
+.drawer details a:last-child{margin-bottom:12px}
+.drawer details a:hover{color:var(--lime)}
+.drawer .drawer-ctas{display:grid;gap:10px;margin-top:24px}
+.drawer .drawer-contact{margin-top:24px;font-size:14px;opacity:.8;line-height:1.8}
+.drawer .drawer-contact a{color:var(--lime)}
+
+@media (max-width:1180px){.call-pill{display:none}.nav > li > a,.nav > li > button{padding:10px 9px;font-size:14px}}
+@media (max-width:1020px){.nav,.hdr-book{display:none}.burger{display:block}.hdr-actions{margin-left:auto}.utility .u-left{display:none}}
+@media (max-width:680px){.utility .u-right a:not(.u-phone){display:none}.utility .u-mid{font-size:11px;text-align:left}.site-header .wrap{height:70px}.brand img{height:48px}.brand small{display:none}.brand b{font-size:16px}.hdr-actions .btn-lime{display:none}}
+</style>
+<script>window.OSPC={"utilityMessages": ["New Year offer: 10% off your first month \u00b7 ends Dec 31", "7 dedicated indoor courts \u00b7 open 7 days a week", "Please bring indoor court shoes", "Don't have a paddle? Rentals & demos at the front desk"], "offerEnds": "2027-01-01T00:00:00-05:00"};</script>
 </head>
 <body>
 
-<div class="ribbon">🎉 New Year offer: <b>10% off your first month</b> on a monthly membership · ends December 31 · <a href="#plans">See the deal</a></div>
-
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="images/logo.png" alt="Owen Sound Pickleball Club logo"><span>Owen Sound Pickleball Club<small>Dedicated indoor pickleball</small></span></a>
-    <div>
-      <a class="hdr-phone" href="tel:+15193722600">519-372-2600</a>
-      <a class="btn btn-lime js-join" data-plan="Header" data-value="136.13" href="#">Claim 10% off</a>
-    </div>
+<div class="utility"><div class="wrap">
+  <div class="u-left"><a href="/owensoundpickleball-preview/contact/">Contact Us</a><a href="/owensoundpickleball-preview/blog/">Our Blog</a></div>
+  <div class="u-mid"><span>New Year offer: 10% off your first month · ends Dec 31</span></div>
+  <div class="u-right"><a href="/owensoundpickleball-preview/service-areas/">Service Areas</a><a class="u-phone" href="tel:+15193722600">519-372-2600</a></div>
+</div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/owensoundpickleball-preview/"><img src="/owensoundpickleball-preview/assets/img/logo.png" alt="Owen Sound Pickleball Club crest" width="56" height="59"><span><b>Owen Sound<br>Pickleball Club</b><small>by The Pickleball Group</small></span></a>
+  <nav aria-label="Main"><ul class="nav"><li class="has-dd"><button type="button" aria-expanded="false">Play <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dropdown wide"><a href="/owensoundpickleball-preview/open-play/"><span class="di">🎉</span><span><b>Open Play &amp; Drop-Ins</b><span class="d">Social and tiered open play, every week</span></span></a><a href="/owensoundpickleball-preview/book-a-court/"><span class="di">📅</span><span><b>Book a Court</b><span class="d">Reserve one of 7 indoor courts in the app</span></span></a><a href="/owensoundpickleball-preview/league/"><span class="di">🔁</span><span><b>Leagues &amp; Round Robins</b><span class="d">Round robins, ladders, Crown of the Court</span></span></a><a href="/owensoundpickleball-preview/lessons/"><span class="di">🎯</span><span><b>Lessons &amp; Clinics</b><span class="d">Coaching for every skill level</span></span></a><a href="/owensoundpickleball-preview/events/"><span class="di">🏆</span><span><b>Tournaments &amp; Events</b><span class="d">Tournaments, parties and team building</span></span></a><a href="/owensoundpickleball-preview/beginners/"><span class="di">👋</span><span><b>New to Pickleball</b><span class="d">Rules, what to bring, your first visit</span></span></a><div class="dd-foot"><p>Open 7 days a week. Mon–Fri 8am–9:30pm, Sat 8am–6pm, Sun 8am–4pm.</p><a href="https://thepickleballgroup.pickleplanner.com/" target="_blank" rel="noopener" data-track="book" data-plan="Nav">Book a court →</a></div></div></li><li class="has-dd"><button type="button" aria-expanded="false">Memberships <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dropdown"><a href="/owensoundpickleball-preview/membership/"><span class="di">💳</span><span><b>Memberships &amp; Pricing</b><span class="d">Compare monthly, yearly, student &amp; more</span></span></a><a href="/owensoundpickleball-preview/join/"><span class="di">🔥</span><span><b>New Year Offer: 10% Off</b><span class="d">First month of a Monthly membership</span></span></a><a href="/owensoundpickleball-preview/polices/"><span class="di">📋</span><span><b>Club Policies</b><span class="d">Guest passes, cancellations, bookings</span></span></a><a href="/owensoundpickleball-preview/faq/"><span class="di">❓</span><span><b>FAQ</b><span class="d">Answers before you join</span></span></a></div></li><li class="has-dd"><button type="button" aria-expanded="false">Locations <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dropdown"><a href="/owensoundpickleball-preview/owen-sound/"><span class="di">📍</span><span><b>Owen Sound</b><span class="d">7 indoor courts on Bayshore East</span></span></a><a href="https://thesudburypickleballclub.ca/" target="_blank" rel="noopener"><span class="di">🧭</span><span><b>Sudbury<span class="ext">↗ site</span></b><span class="d">Visit The Sudbury Pickleball Club site</span></span></a><a href="/owensoundpickleball-preview/locations/"><span class="di">🌎</span><span><b>All Locations</b><span class="d">Our clubs and future locations</span></span></a></div></li><li class="has-dd"><button type="button" aria-expanded="false">About <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dropdown"><a href="/owensoundpickleball-preview/about/"><span class="di">💚</span><span><b>About Us</b><span class="d">The Pickleball Group and our mission</span></span></a><a href="/owensoundpickleball-preview/sponsorship/"><span class="di">🤝</span><span><b>Sponsorship &amp; Partners</b><span class="d">Partner with the club</span></span></a><a href="/owensoundpickleball-preview/gallery/"><span class="di">📸</span><span><b>Gallery</b><span class="d">Courts, members and podiums</span></span></a><a href="/owensoundpickleball-preview/contact/"><span class="di">✉️</span><span><b>Contact Us</b><span class="d">Call, email or visit the club</span></span></a></div></li><li><a href="/owensoundpickleball-preview/service-areas/">Areas</a></li></ul></nav>
+  <div class="hdr-actions">
+    <a class="call-pill" href="tel:+15193722600"><small>Call the club</small><b>519-372-2600</b></a>
+    <a class="btn btn-ghost btn-sm hdr-book" href="https://thepickleballgroup.pickleplanner.com/" target="_blank" rel="noopener" data-track="book" data-plan="Header">Book a Court</a>
+    <a class="btn btn-lime btn-sm" href="#plans" data-track="join" data-plan="Header">Join · 10% Off</a>
+    <button class="burger" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
-</header>
+</div></header>
+<div class="drawer" aria-hidden="true"><div class="drawer-panel" role="dialog" aria-label="Menu">
+  <div class="drawer-top"><img src="/owensoundpickleball-preview/assets/img/logo.png" alt=""><button class="drawer-close" type="button" aria-label="Close menu">×</button></div>
+  <a class="dlink" href="/owensoundpickleball-preview/">Home</a><details><summary>Play</summary><a href="/owensoundpickleball-preview/open-play/">Open Play &amp; Drop-Ins</a><a href="/owensoundpickleball-preview/book-a-court/">Book a Court</a><a href="/owensoundpickleball-preview/league/">Leagues &amp; Round Robins</a><a href="/owensoundpickleball-preview/lessons/">Lessons &amp; Clinics</a><a href="/owensoundpickleball-preview/events/">Tournaments &amp; Events</a><a href="/owensoundpickleball-preview/beginners/">New to Pickleball</a></details><details><summary>Memberships</summary><a href="/owensoundpickleball-preview/membership/">Memberships &amp; Pricing</a><a href="/owensoundpickleball-preview/join/">New Year Offer: 10% Off</a><a href="/owensoundpickleball-preview/polices/">Club Policies</a><a href="/owensoundpickleball-preview/faq/">FAQ</a></details><details><summary>Locations</summary><a href="/owensoundpickleball-preview/owen-sound/">Owen Sound</a><a href="https://thesudburypickleballclub.ca/" target="_blank" rel="noopener">Sudbury ↗</a><a href="/owensoundpickleball-preview/locations/">All Locations</a></details><details><summary>About</summary><a href="/owensoundpickleball-preview/about/">About Us</a><a href="/owensoundpickleball-preview/sponsorship/">Sponsorship &amp; Partners</a><a href="/owensoundpickleball-preview/gallery/">Gallery</a><a href="/owensoundpickleball-preview/contact/">Contact Us</a></details><a class="dlink" href="/owensoundpickleball-preview/service-areas/">Service Areas</a><a class="dlink" href="/owensoundpickleball-preview/blog/">Blog</a>
+  <div class="drawer-ctas"><a class="btn btn-lime" href="/owensoundpickleball-preview/join/" data-track="join" data-plan="Drawer">Join · 10% off first month</a>
+  <a class="btn btn-ghost" href="https://thepickleballgroup.pickleplanner.com/" target="_blank" rel="noopener" data-track="book" data-plan="Drawer">Book a Court</a></div>
+  <div class="drawer-contact">3225 Bayshore East, Unit 6, Owen Sound<br><a href="tel:+15193722600">519-372-2600</a> · <a href="mailto:admin@owensoundpickleball.ca">admin@owensoundpickleball.ca</a></div>
+</div></div>
+
+<div class="ribbon">🎉 New Year offer: <b>10% off your first month</b> on a monthly membership · ends December 31 · <a href="#plans">See the deal</a></div>
 
 <section class="hero" id="top">
   <div class="wrap">
@@ -485,5 +574,6 @@ if (META_PIXEL_ID) {
     tick();
   })();
 </script>
+<script src="/owensoundpickleball-preview/assets/site.js" defer></script>
 </body>
 </html>
