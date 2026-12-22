@@ -19,6 +19,9 @@
   /* ================= SETTINGS: edit these lines ================= */
   var META_PIXEL_ID  = "";   // paste the Meta Pixel ID here, e.g. "123456789012345"
   var REGISTER_URL   = "https://thepickleballgroup.pickleplanner.com/auth/register";
+  // Square checkout for the 10% off Monthly offer. The regular Monthly link charges full price ($151.25) and has no
+  // coupon box, so paste the discounted Square link here. While blank, offer buttons open REGISTER_URL.
+  var MONTHLY_OFFER_URL = "";
   var PROMO_CODE     = "";   // if members must enter a code at checkout, put it here (e.g. "NEWYEAR10"); leave blank to hide
   var OFFER_ENDS     = "2027-01-01T00:00:00-05:00";  // offer ends at midnight Dec 31 (Owen Sound time)
   /* =============================================================== */
@@ -321,7 +324,7 @@ if (META_PIXEL_ID) {
   <a class="dlink" href="/owensoundpickleball-preview/">Home</a><details><summary>Play</summary><a href="/owensoundpickleball-preview/open-play/">Open Play &amp; Drop-Ins</a><a href="/owensoundpickleball-preview/book-a-court/">Book a Court</a><a href="/owensoundpickleball-preview/league/">Leagues &amp; Round Robins</a><a href="/owensoundpickleball-preview/lessons/">Lessons &amp; Clinics</a><a href="/owensoundpickleball-preview/events/">Tournaments &amp; Events</a><a href="/owensoundpickleball-preview/beginners/">New to Pickleball</a></details><details><summary>Memberships</summary><a href="/owensoundpickleball-preview/membership/">Memberships &amp; Pricing</a><a href="/owensoundpickleball-preview/join/">New Year Offer: 10% Off</a><a href="/owensoundpickleball-preview/polices/">Club Policies</a><a href="/owensoundpickleball-preview/faq/">FAQ</a></details><details><summary>Locations</summary><a href="/owensoundpickleball-preview/owen-sound/">Owen Sound</a><a href="https://thesudburypickleballclub.ca/" target="_blank" rel="noopener">Sudbury ↗</a><a href="/owensoundpickleball-preview/locations/">All Locations</a></details><details><summary>About</summary><a href="/owensoundpickleball-preview/about/">About Us</a><a href="/owensoundpickleball-preview/sponsorship/">Sponsorship &amp; Partners</a><a href="/owensoundpickleball-preview/gallery/">Gallery</a><a href="/owensoundpickleball-preview/contact/">Contact Us</a></details><a class="dlink" href="/owensoundpickleball-preview/service-areas/">Service Areas</a><a class="dlink" href="/owensoundpickleball-preview/blog/">Blog</a>
   <div class="drawer-ctas"><a class="btn btn-lime" href="/owensoundpickleball-preview/join/" data-track="join" data-plan="Drawer">Join · 10% off first month</a>
   <a class="btn btn-ghost" href="https://thepickleballgroup.pickleplanner.com/" target="_blank" rel="noopener" data-track="book" data-plan="Drawer">Book a Court</a></div>
-  <div class="drawer-contact">3225 Bayshore East, Unit 6, Owen Sound<br><a href="tel:+15193722600">519-372-2600</a> · <a href="mailto:admin@owensoundpickleball.ca">admin@owensoundpickleball.ca</a></div>
+  <div class="drawer-contact">3225 Bayshore East, Unit 6, Owen Sound N4K 5N3<br><a href="tel:+15193722600">519-372-2600</a> · <a href="mailto:admin@owensoundpickleball.ca">admin@owensoundpickleball.ca</a></div>
 </div></div>
 
 <div class="ribbon">🎉 New Year offer: <b>10% off your first month</b> on a monthly membership · ends December 31 · <a href="#plans">See the deal</a></div>
@@ -337,7 +340,7 @@ if (META_PIXEL_ID) {
         <a class="btn btn-ghost" href="#plans">See what's included</a>
       </div>
       <div class="facts">
-        <div>📍 3225 Bayshore East, Unit 6</div>
+        <div>📍 3225 Bayshore East, Unit 6, Owen Sound N4K 5N3</div>
         <div>🕗 Open <b>7 days</b> a week</div>
         <div>🏓 Paddle rentals &amp; demos</div>
         <div>👋 All skill levels welcome</div>
@@ -451,19 +454,19 @@ if (META_PIXEL_ID) {
         <h4>Yearly</h4>
         <div class="amt">$1,663.75 <small>/ year + tax</small></div>
         <p>All monthly perks, paid once a year. Not part of the New Year offer.</p>
-        <a class="js-join" data-plan="Yearly" data-value="1663.75" href="#">Join yearly →</a>
+        <a class="js-join" data-plan="Yearly" data-value="1663.75" data-url="https://square.link/u/Znux7Jxr" href="#">Join yearly →</a>
       </div>
       <div class="other">
         <h4>Student</h4>
         <div class="amt">$90.25 <small>/ month + tax</small></div>
         <p>18 &amp; under or student ID. Also $999/year. 1 guest pass/month, 3 bookings held.</p>
-        <a class="js-join" data-plan="Student" data-value="90.25" href="#">Join as a student →</a>
+        <a class="js-join" data-plan="Student" data-value="90.25" data-url="https://square.link/u/zWTUd3PY" href="#">Join as a student →</a>
       </div>
       <div class="other">
         <h4>Pay &amp; Play</h4>
         <div class="amt">$15.50 <small>/ hour + tax</small></div>
         <p>Book by the hour, 3 days ahead, up to 2 bookings. Registration required. A 6-month seasonal plan is also available for $999.</p>
-        <a class="js-join" data-plan="Pay and Play" data-value="15.50" href="#">Create an account →</a>
+        <a class="js-join" data-plan="Pay and Play" data-value="15.50" data-url="https://thepickleballgroup.pickleplanner.com/auth/register" href="#">Create an account →</a>
       </div>
     </div>
     <p class="scarcity"><b>Limited memberships available.</b> The 10% offer ends at midnight on December 31.</p>
@@ -497,7 +500,7 @@ if (META_PIXEL_ID) {
       <details><summary>Do I need my own paddle?</summary><p>No. We have rental and demo paddles you can use. Our pro shop also carries the latest paddles, and members save 10%.</p></details>
       <details><summary>What should I wear?</summary><p>Comfortable athletic clothing and clean <strong>indoor court shoes</strong>. Please bring indoor shoes to every visit.</p></details>
       <details><summary>When is the club open?</summary><p>Monday to Friday 8:00am–9:30pm, Saturday 8:00am–6:00pm and Sunday 8:00am–4:00pm. Check the app for the full weekly schedule.</p></details>
-      <details><summary>Where are you?</summary><p>3225 Bayshore East, Unit 6, Owen Sound, Ontario.</p></details>
+      <details><summary>Where are you?</summary><p>3225 Bayshore East, Unit 6, Owen Sound, Ontario N4K 5N3.</p></details>
       <details><summary>Still have questions?</summary><p>Call us at <a href="tel:+15193722600">519-372-2600</a> or email <a href="mailto:admin@owensoundpickleball.ca">admin@owensoundpickleball.ca</a>. We're happy to help you get started.</p></details>
     </div>
   </div>
@@ -517,7 +520,7 @@ if (META_PIXEL_ID) {
 
 <footer>
   <div class="wrap">
-    <div>© 2026 The Pickleball Group Inc. · Owen Sound Pickleball Club · 3225 Bayshore East, Unit 6, Owen Sound, ON</div>
+    <div>© 2026 The Pickleball Group Inc. · Owen Sound Pickleball Club · 3225 Bayshore East, Unit 6, Owen Sound, ON N4K 5N3</div>
     <div><a href="https://thepickleballgroup.ca/">thepickleballgroup.ca</a> · <a href="https://thepickleballgroup.ca/polices/">Policies</a></div>
     <div class="fine">Offer: 10% off the first month of a new Monthly membership purchased by 11:59pm ET on December 31, 2026. Regular monthly rate of $151.25 applies after the first month. Prices plus applicable taxes. Not valid on yearly, student, seasonal or pay &amp; play options.</div>
   </div>
@@ -529,9 +532,9 @@ if (META_PIXEL_ID) {
 </div>
 
 <script>
-  // Join buttons → registration system, tracked in Meta
+  // Join buttons → that plan's checkout (data-url), or the Monthly offer link; tracked in Meta
   document.querySelectorAll('.js-join').forEach(function(a){
-    a.href = REGISTER_URL;
+    a.href = a.dataset.url || MONTHLY_OFFER_URL || REGISTER_URL;
     a.addEventListener('click', function(){
       if (window.fbq) {
         var d = {content_name: a.dataset.plan, currency: 'CAD'};
@@ -574,6 +577,6 @@ if (META_PIXEL_ID) {
     tick();
   })();
 </script>
-<script src="/owensoundpickleball-preview/assets/site.js?v=202612181536" defer></script>
+<script src="/owensoundpickleball-preview/assets/site.js?v=202612221015" defer></script>
 </body>
 </html>
