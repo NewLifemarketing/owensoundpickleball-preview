@@ -68,6 +68,16 @@
     });
   });
 
+  /* ---- newsletter (GoHighLevel form): count a Lead once GHL confirms the sign-up ---- */
+  var lastLead = 0;
+  window.addEventListener('message', function (e) {
+    if (!/leadconnectorhq\.com|msgsndr\.com/i.test(e.origin || '') || !Array.isArray(e.data)) return;
+    var p = e.data[2];
+    if (typeof p !== 'string' || p.indexOf('customer_id') === -1 || p.indexOf('email') === -1 || Date.now() - lastLead < 5000) return;
+    lastLead = Date.now();
+    if (window.fbq) fbq('track', 'Lead', { content_name: 'Newsletter' });
+  });
+
   /* ---- hide offer blocks once the offer has ended ---- */
   if (cfg.offerEnds && new Date(cfg.offerEnds).getTime() < Date.now()) {
     document.querySelectorAll('[data-offer]').forEach(function (el) { el.hidden = true; el.style.display = 'none'; });
